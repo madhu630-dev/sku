@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: automatic-sku-assigner
+    runtime: docker
+    plan: free
+    healthCheckPath: /api/auth/health
+    envVars:
+      - key: APP_ADMIN_USER
+        value: admin
+      - key: APP_ADMIN_PASS
+        sync: false
+      - key: APP_JWT_SECRET
+        generateValue: true
+      - key: STORAGE_ROOT
+        value: /tmp/sku-storage

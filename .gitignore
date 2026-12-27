@@ -1,0 +1,13 @@
+frontend/node_modules/
+frontend/dist/
+backend/target/
+backend/data/
+backend/storage/
+storage/
+phase4b_quick_sku_studio/
+phase4b_quick_sku_studio.zip
+*.mv.db
+*.trace.db
+*.log
+.vscode/
+.idea/

@@ -1,0 +1,29 @@
+server:
+  port: ${PORT:8085}
+
+spring:
+  application:
+    name: automatic-sku-assigner
+  datasource:
+    url: jdbc:h2:file:./data/sku_assigner_db;DB_CLOSE_ON_EXIT=FALSE
+    driver-class-name: org.h2.Driver
+    username: sa
+    password:
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 100MB
+
+skuassigner:
+  storage-root: ${STORAGE_ROOT:./storage}
+
+app:
+  auth:
+    username: ${APP_ADMIN_USER:admin}
+    password: ${APP_ADMIN_PASS:Admin@123}
+    jwt-secret: ${APP_JWT_SECRET:cbsm-automatic-sku-assigner-default-secret-key-2026-change-me}
+    expiration-ms: 86400000
